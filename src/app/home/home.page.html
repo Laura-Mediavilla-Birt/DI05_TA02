@@ -1,0 +1,74 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-title>TA02 · Spy y mocks</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <main class="page-shell">
+    <section class="intro">
+      <p class="eyebrow">Pruebas unitarias con Vitest</p>
+      <p class="lead">
+        Esta demo calcula una edad y nos dice si una persona es mayor de edad o no. <br/>
+        Este ejemplo invoca y ejecuta la lógica real del método y hace uso del servicio. <br />        
+      </p>
+      <p>
+        Cuando hagamos uso de <strong>spy</strong> podemos ejecutar el método real y
+        y cómo un <strong>mock</strong> sustituye una dependencia.
+      </p>
+    </section>
+
+    <section class="demo-grid" aria-label="Ejemplo interactivo">
+      <ion-card class="work-card">
+        <ion-card-header>
+          <p class="card-kicker">01 · Ejecuta el comportamiento</p>
+          <ion-card-title>Comprobar mayoría de edad</ion-card-title>
+        </ion-card-header>
+        <ion-card-content>
+          <ion-item lines="none">
+            <ion-label position="stacked">Año de nacimiento</ion-label>
+            <ion-input
+              type="number"
+              min="1900"
+              max="2100"
+              [(ngModel)]="anyoNacimiento"
+            ></ion-input>
+          </ion-item>
+          <ion-button expand="block" (click)="comprobarEdad()">
+            Ejecutar comprobación
+          </ion-button>
+          @if (resultado) {
+            <p class="result" aria-live="polite">{{ resultado }}</p>
+          }
+        </ion-card-content>
+      </ion-card>
+
+      <div class="concept-stack">
+        <article class="concept spy-concept">
+          <span class="concept-number">SPY</span>
+          <div>
+            <h2>Espía una llamada real</h2>
+            <p>
+              Observa si <code>calcularEdad()</code> y
+              <code>mayorDeEdad()</code> se invocan, sin reemplazar su lógica.
+            </p>
+            <ion-note>vi.spyOn(component, 'calcularEdad')</ion-note>
+          </div>
+        </article>
+        <article class="concept mock-concept">
+          <span class="concept-number">MOCK</span>
+          <div>
+            <h2>Reemplaza una dependencia</h2>
+            <p>
+              Entrega un <code>EdadService</code> falso para controlar sus
+              respuestas y aislar el componente.
+            </p>
+            <ion-note>useValue: edadServiceMock</ion-note>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <p class="footer-note">Abre <code>home.page.spec.ts</code> y ejecuta <code>npm test</code>.</p>
+  </main>
+</ion-content>
